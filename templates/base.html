@@ -1,0 +1,242 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0' name='viewport' />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Fee Bootstrap Admin Theme with Webpack and Laravel-Mix" />
+    <meta name="keywords" content="bootstrap, admin theme, admin dashboard, jquery, webpack, laravel-mix, template, responsive" />
+    <meta name="author" content="siQuang - Simon Nguyen" />
+
+    <title>ADMIN - {% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'assets/css/siqtheme.css' %}">
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+    <script src="{% static 'assets/scripts/siqtheme.js' %}"></script>
+    <script src="{% static 'assets/scripts/pages/dashboard.js' %}"></script>
+    <script src="{% static 'assets/scripts/pages/ch_apexcharts.js' %}"></script>
+    <script src="{% static 'assets/scripts/pages/cp_datetime.js' %}"></script>
+    <script src="{% static 'assets/scripts/pages/fm_ckeditor_balloon.js' %}"></script>
+    <script src="{% static 'assets/scripts/pages/fm_ckeditor_block.js' %}"></script>
+    <script src="{% static 'assets/scripts/pages/fm_ckeditor_classic.js' %}"></script>
+    <script src="{% static 'assets/scripts/pages/fm_ckeditor_document.js' %}"></script>
+    <script src="{% static 'assets/scripts/pages/fm_ckeditor_inline.js' %}"></script>
+    <script src="{% static 'assets/scripts/pages/fm_control.js' %}"></script>
+    <script src="{% static 'assets/scripts/pages/tb_datatables.js' %}"></script>
+    <script src="{% static 'assets/scripts/pages/ui_cards.js' %}"></script>
+    <script src="{% static 'assets/scripts/pages/ui_modal.js' %}"></script>
+    <script src="{% static 'assets/scripts/pages/ui_toastr.js' %}"></script>
+    <script src="{% static 'js/notification.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    
+    <link rel="apple-touch-icon" sizes="76x76" href="{% static 'assets/img/apple-icon.png' %}">
+    <link rel="icon" type="image/png" sizes="96x96" href="{% static 'assets/img/favicon.png' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/pages/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/pages/cp_datetime.css' %}">
+</head>
+
+<body class="theme-dark">
+    {% csrf_token %}
+    {% if messages %}
+        {% for message in messages %}
+            <script>
+                var messageType = "{{ message.level_tag }}";
+                var messageText = "{{ message|escapejs }}";
+                if (messageType === "success") {
+                    notify_success(messageText);
+                } else if (messageType === "warning") {
+                    notify_warning(messageText);
+                } else if (messageType === "error") {
+                    notify_error(messageText);
+                } else if (messageType === "info") {
+                    notify_info(messageText);
+                } else {
+                    notify(messageText);
+                }
+            </script>
+        {% endfor %}
+    {% endif %}
+    {% block index %}
+    {% endblock %}
+    <div class="modal fade" id="createCategory" tabindex="-1" role="dialog" aria-labelledby="createCategory" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <form action="{% url 'create-category' %}" method="post" id="createCategory" onsubmit="handleFormSubmit(event)">
+                {% csrf_token %}
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="createCategory">Create Category</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="recipient-name" class="col-form-label">Catgeory Name:</label>
+                            <input type="text" name="category-name" class="form-control" id="category-name">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">Add Categroy</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="modal fade" id="editCategory" tabindex="-1" role="dialog" aria-labelledby="editCategory" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <form action="{% url 'edit-category' %}" method="post" id="editCategory" onsubmit="handleFormSubmit(event)">
+                {% csrf_token %}
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="editCategory">Edit Category</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="recipient-name" class="col-form-label">Catgeory Name:</label>
+                            <input type="text" name="edit-category-name" class="form-control" id="edit-category-name">
+                            <input type="number" name="edit-category-id" class="form-control" id="edit-category-id" style="opacity: 0; position: fixed">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">Update Categroy</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="modal fade" id="createProduct" tabindex="-1" role="dialog" aria-labelledby="createProduct" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <form action="{% url 'create-product' %}" method="post" id="createProduct" onsubmit="handleFormSubmit(event)">
+                {% csrf_token %}
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="createProduct">Create Product</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="product-name" class="col-form-label">Product name</label>
+                            <input type="text" name="product-name" class="form-control" id="product-name">
+                        </div>
+                        <div class="form-group">
+                            <label for="product-category" class="col-form-label">Product Category</label>
+                            <select name="product-category" id="product-category">
+                                {% for category in categories %}
+                                <option value="{{category.id}}">{{category.name}}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-quantity" class="col-form-label">Product quantity</label>
+                            <input type="number" name="product-quantity" class="form-control" id="product-quantity" value="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="product-price" class="col-form-label">Product price</label>
+                            <input type="number" name="product-price" class="form-control" id="product-price">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">Add Product</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="modal fade" id="editProduct" tabindex="-1" role="dialog" aria-labelledby="editProduct" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <form action="{% url 'edit-product' %}" method="post" id="editProduct" onsubmit="handleFormSubmit(event)">
+                {% csrf_token %}
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="editProduct">Create Product</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="edit-product-name" class="col-form-label">Product name</label>
+                            <input type="text" name="edit-product-name" class="form-control" id="edit-product-name">
+                            <input type="text" name="edit-product-id" style="opacity: 0; position: fixed" class="form-control" id="edit-product-id">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-product-category" class="col-form-label">Product Category</label>
+                            <select name="edit-product-category" id="edit-product-category">
+                                {% for category in categories %}
+                                <option value="{{category.id}}">{{category.name}}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-product-quantity" class="col-form-label">Product quantity</label>
+                            <input type="number" name="edit-product-quantity" class="form-control" id="edit-product-quantity" value="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-product-price" class="col-form-label">Product price</label>
+                            <input type="number" name="edit-product-price" class="form-control" id="edit-product-price">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">Update Product</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="modal fade" id="addOrder" tabindex="-1" role="dialog" aria-labelledby="addOrder" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <form action="{% url 'add-order' %}" method="post" id="addOrder" onsubmit="handleFormSubmit(event)">
+                {% csrf_token %}
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addOrder">Add Order</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="productSearch">Search Product</label>
+                            <input type="text" id="productSearch" class="form-control" placeholder="Type to search..." oninput="handleProductSearch(this.value)">
+                            <input type="number" name="product-id" style="opacity: 0; position: fixed" id="selectedProduct">
+                            <ul class="list-group mt-2" id="productList" style="display:none;"></ul>
+                        </div>
+                        <div class="form-group">
+                            <label for="span-product-price" class="col-form-label">Product price : $<span id="span-product-price">0</span>/.</label>
+                        </div>
+                        <div class="form-group">
+                            <label for="order-quantity" class="col-form-label">Order quantity</label>
+                            <input type="number" name="order-quantity" oninput="updatePrice()" class="form-control" id="order-quantity" value="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="order-price" class="col-form-label">Order price : $<span id="order-price">0</span>/.</label>
+                        </div>
+                        <div class="form-group">
+                            <label for="order-contact" class="col-form-label">Order contact</label>
+                            <input type="text" name="order-contact" class="form-control" id="order-contact">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">Add Order</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

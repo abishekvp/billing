@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Sign-Up{% endblock title %}
+{% block index %}
+<div class="header">
+    <div class="header-bar ml-5">
+        <div class="brand">
+            <a href="index.html" class="logo"><span class="text-carolina">DAAT</span>BILLS</a>
+            <a href="index.html" class="logo-sm text-carolina" style="display: none;">DAAT</a>
+        </div>
+        <!-- <div class="btn-toggle">
+            <a href="#" class="toggle-sidebar-btn"><i class="ti-arrow-circle-left"></i></a>
+            <a href="#" class="slide-sidebar-btn" style="display: none;"><i class="ti-menu"></i></a>
+        </div> -->
+    </div>
+</div>
+<br><br><br>
+<div class="login-wrapper">
+    <div class="d-flex justify-content-center mt-5">
+        <div class="card" id="login-card">
+            <div class="card-body">
+                <form action="" method="post">
+                    {% csrf_token %}
+                    <div class="text-center pb-3">
+                        <h5 class="text-center bold">Sign-Up</h5>
+                    </div>
+                    <div class="input-group mb-3">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="ti-user"></i></span>
+                        </div>
+                        <input type="text" name="username" class="form-control" placeholder="username">
+                    </div>
+                    <div class="input-group mb-3">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="ti-user"></i></span>
+                        </div>
+                        <input type="text" name="email" class="form-control" placeholder="email">
+                    </div>
+                    <div class="input-group mb-3">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="ti-lock"></i></span>
+                        </div>
+                        <input type="password" name="password" class="form-control" placeholder="password">
+                    </div>
+                    <div class="form-group text-center">
+                        <button type="submit" class="btn btn-carolina">Sign-Up</button>
+                    </div>
+                </form>
+            </div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item text-center">
+                    <p class="card-text">Already have an account? <a href="{% url 'signin' %}" class="card-link">Sign In</a></p>
+                </li>
+            </ul>
+            <div class="card-footer">
+                <p><small>Powered by DAAT Products</small></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
